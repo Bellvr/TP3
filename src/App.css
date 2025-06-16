@@ -1,0 +1,135 @@
+/* Core Layout from your provided code */
+#root {
+  flex: 1;
+  display: flex;
+  min-height: 100vh; /* Use min-height to ensure it expands if content is taller */
+}
+
+.App {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  justify-content: center; /* Center app content if there's available space */
+  align-items: flex-start; /* Align app content to the top */
+  padding-top: 40px; /* Add some top padding to move the form down slightly */
+}
+
+/* --- Form Specific Styles --- */
+.Panel-form {
+  background-color: #f0f4f8; /* A very light, soft blue-grey */
+  padding: 30px; /* More padding for a spacious feel */
+  border-radius: 12px; /* Softer, more rounded corners */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08); /* Slightly more prominent shadow */
+  max-width: 450px; /* A bit narrower for a focused look */
+  width: 90%; /* Responsive width */
+  margin: 0 auto; /* Center horizontally within its container */
+  font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif; /* A popular, clean sans-serif font */
+  color: #334e68; /* Darker grey for text */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* More space between elements */
+  width: 100%;
+}
+input[type="text"] {
+  padding: 14px 16px; /* Generous padding for a comfortable touch area */
+  border: 1px solid #d9e2ec; /* A soft, light border */
+  border-radius: 8px; /* Nicely rounded corners */
+  font-size: 16px; /* Readable font size */
+  color: #334e68; /* Darker grey for text, easy on the eyes */
+  background-color: #ffffff; /* Clean white background */
+  width: 100%; /* Ensures it takes the full available width */
+  box-sizing: border-box; /* Crucial for consistent sizing */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for focus effects */
+}
+.formulario select {
+  padding: 14px 16px; /* Generous padding for inputs */
+  border: 1px solid #d9e2ec; /* Lighter border color */
+  border-radius: 8px; /* Nicely rounded input fields */
+  font-size: 16px;
+  color: #334e68;
+  background-color: #ffffff; /* Pure white background for inputs */
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  /* Custom arrow for select, slightly different color */
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%204%205%22%3E%3Cpath%20fill%3D%22%23667c99%22%20d%3D%22M2%200L0%202h4zm0%205L0%203h4z%22%2F%3E%3C%2Fsvg%3E');
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 10px 12px;
+}
+
+.formulario input[type="text"]::placeholder {
+  color: #9fb3c8; /* Lighter placeholder text */
+}
+
+.formulario input[type="text"]:focus,
+.formulario select:focus {
+  border-color: #5d8fff; /* A pleasant blue focus color */
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(93, 143, 255, 0.2); /* Soft focus ring */
+}
+
+.formulario button {
+  background-color: #5d8fff; /* A modern blue for the button */
+  color: white;
+  padding: 16px 30px; /* Larger, more inviting button */
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600; /* Slightly bolder */
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  letter-spacing: 0.5px; /* Slightly spaced out letters */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for the button */
+}
+
+.formulario button:hover {
+  background-color: #4b7dd1; /* Slightly darker blue on hover */
+  transform: translateY(-2px); /* More pronounced lift */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.formulario button:active {
+  background-color: #3a68b0; /* Even darker when clicked */
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .App {
+    padding-top: 20px;
+  }
+  .Panel-form {
+    padding: 20px;
+    border-radius: 8px;
+  }
+  .formulario {
+    gap: 15px;
+  }
+  .formulario input[type="text"],
+  .formulario select,
+  .formulario button {
+    font-size: 15px;
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .Panel-form {
+    padding: 15px;
+    margin: 10px auto;
+  }
+  .formulario button {
+    font-size: 16px;
+    padding: 14px 20px;
+  }
+}
