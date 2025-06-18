@@ -1,135 +1,264 @@
-/* Core Layout from your provided code */
+/* --- Base Layout --- */
 #root {
-  flex: 1;
-  display: flex;
-  min-height: 100vh; /* Use min-height to ensure it expands if content is taller */
+    display: flex;
+    flex: 1;
+    min-height: 100vh;
+    background-color: #eef2f6;
 }
 
 .App {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: center;
+
+    padding: 40px 20px;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+.abajo{
   display: flex;
-  flex-direction: row;
-  flex: 1;
-  justify-content: center; /* Center app content if there's available space */
-  align-items: flex-start; /* Align app content to the top */
-  padding-top: 40px; /* Add some top padding to move the form down slightly */
+  
+}
+/* --- Panel Shared Styles --- */
+.Panel {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    max-width: 450px;
+    width: 100%;
+    font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    color: #334e68;
+    display: flex;
+    flex-direction: column;
 }
 
-/* --- Form Specific Styles --- */
+/* --- Form Specific Panel Styles --- */
 .Panel-form {
-  background-color: #f0f4f8; /* A very light, soft blue-grey */
-  padding: 30px; /* More padding for a spacious feel */
-  border-radius: 12px; /* Softer, more rounded corners */
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08); /* Slightly more prominent shadow */
-  max-width: 450px; /* A bit narrower for a focused look */
-  width: 90%; /* Responsive width */
-  margin: 0 auto; /* Center horizontally within its container */
-  font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif; /* A popular, clean sans-serif font */
-  color: #334e68; /* Darker grey for text */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+    align-items: center;
 }
 
+/* --- Form Elements --- */
 .formulario {
-  display: flex;
-  flex-direction: column;
-  gap: 20px; /* More space between elements */
-  width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
 }
-input[type="text"] {
-  padding: 14px 16px; /* Generous padding for a comfortable touch area */
-  border: 1px solid #d9e2ec; /* A soft, light border */
-  border-radius: 8px; /* Nicely rounded corners */
-  font-size: 16px; /* Readable font size */
-  color: #334e68; /* Darker grey for text, easy on the eyes */
-  background-color: #ffffff; /* Clean white background */
-  width: 100%; /* Ensures it takes the full available width */
-  box-sizing: border-box; /* Crucial for consistent sizing */
-  transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for focus effects */
+
+.formulario h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    text-align: center;
 }
+
+.formulario label {
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: #4a6582;
+    display: block;
+}
+
+input[type="text"],
 .formulario select {
-  padding: 14px 16px; /* Generous padding for inputs */
-  border: 1px solid #d9e2ec; /* Lighter border color */
-  border-radius: 8px; /* Nicely rounded input fields */
-  font-size: 16px;
-  color: #334e68;
-  background-color: #ffffff; /* Pure white background for inputs */
-  box-sizing: border-box;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  /* Custom arrow for select, slightly different color */
-  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%204%205%22%3E%3Cpath%20fill%3D%22%23667c99%22%20d%3D%22M2%200L0%202h4zm0%205L0%203h4z%22%2F%3E%3C%2Fsvg%3E');
-  background-repeat: no-repeat;
-  background-position: right 15px center;
-  background-size: 10px 12px;
+    padding: 14px 16px;
+    border: 1px solid #d9e2ec;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #334e68;
+    background-color: #ffffff;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.formulario input[type="text"]::placeholder {
-  color: #9fb3c8; /* Lighter placeholder text */
+input[type="text"]::placeholder {
+    color: #9fb3c8;
 }
 
-.formulario input[type="text"]:focus,
+input[type="text"]:focus,
 .formulario select:focus {
-  border-color: #5d8fff; /* A pleasant blue focus color */
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(93, 143, 255, 0.2); /* Soft focus ring */
+    border-color: #5d8fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(93, 143, 255, 0.2);
+}
+
+.formulario select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%204%205%22%3E%3Cpath%20fill%3D%22%23667c99%22%20d%3D%22M2%200L0%202h4zm0%205L0%203h4z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 10px 12px;
 }
 
 .formulario button {
-  background-color: #5d8fff; /* A modern blue for the button */
-  color: white;
-  padding: 16px 30px; /* Larger, more inviting button */
-  border: none;
-  border-radius: 8px;
-  font-size: 18px;
-  font-weight: 600; /* Slightly bolder */
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
-  letter-spacing: 0.5px; /* Slightly spaced out letters */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for the button */
+    background-color: #5d8fff;
+    color: white;
+    padding: 16px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .formulario button:hover {
-  background-color: #4b7dd1; /* Slightly darker blue on hover */
-  transform: translateY(-2px); /* More pronounced lift */
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    background-color: #4b7dd1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
 .formulario button:active {
-  background-color: #3a68b0; /* Even darker when clicked */
-  transform: translateY(0);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    background-color: #3a68b0;
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .App {
-    padding-top: 20px;
-  }
-  .Panel-form {
-    padding: 20px;
-    border-radius: 8px;
-  }
-  .formulario {
-    gap: 15px;
-  }
-  .formulario input[type="text"],
-  .formulario select,
-  .formulario button {
+/* --- Tarjeta (Card) Styles --- */
+.Tarjeta {
+    background-color: #fcfcfc;
+    padding: 20px 25px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    border-left: 6px solid transparent;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.Tarjeta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.Tarjeta h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #2c3e50;
+    font-size: 20px;
+}
+
+.Tarjeta span {
     font-size: 15px;
-    padding: 12px 14px;
-  }
+    color: #555;
+    margin-bottom: 5px;
+    display: block;
 }
 
-@media (max-width: 480px) {
-  .Panel-form {
-    padding: 15px;
-    margin: 10px auto;
-  }
-  .formulario button {
-    font-size: 16px;
-    padding: 14px 20px;
-  }
+.Tarjeta.alta {
+    border-left-color: #ff6666;
+}
+
+.Tarjeta.media {
+    border-left-color: #ffda47;
+}
+
+.Tarjeta.baja {
+    border-left-color: #66cc66;
+}
+
+.Eliminar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    font-weight: bold;
+    color: #888;
+    cursor: pointer;
+    padding: 5px;
+    line-height: 1;
+    transition: color 0.2s ease;
+}
+
+.Eliminar:hover {
+    color: #000;
+}
+
+/* --- Tarjeta Status Radio Buttons --- */
+.Tarjeta p {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    color: #4a6582;
+}
+
+.Tarjeta label {
+    margin-right: 15px;
+    font-size: 14px;
+    color: #555;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+}
+
+.Tarjeta input[type="radio"] {
+    margin-right: 5px;
+}
+
+/* --- Global Utilities --- */
+.eliminarTarjeta {
+    align-self: flex-end;
+    background-color: #ff4d4d;
+    border: none;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 15px;
+    transition: background-color 0.2s ease;
+}
+
+.eliminarTarjeta:hover {
+    background-color: #ff1a1a;
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 900px) {
+    .App {
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 15px;
+        gap: 30px;
+    }
+    .Panel {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 600px) {
+    .App {
+        padding: 20px 10px;
+    }
+    .Panel {
+        padding: 20px;
+        border-radius: 10px;
+    }
+    .formulario {
+        gap: 15px;
+    }
+    input[type="text"],
+    .formulario select,
+    .formulario button {
+        font-size: 15px;
+        padding: 12px 14px;
+    }
+    .Tarjeta {
+        padding: 15px 20px;
+    }
+    .Tarjeta h2 {
+        font-size: 18px;
+    }
 }

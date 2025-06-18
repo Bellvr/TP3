@@ -22,15 +22,17 @@ export default function Formulario({guardarTarea}){
     }
     //es la parte que ek usuario va a poder ver y al ser jsx es una mezcla de html con funciones
     return(
-        <div className='Panel-form'style={{backgroundColor:"lightgrey"}}>
+        <div className='Panel-form Panel'style={{backgroundColor:"lightgrey"}}>
             <form className="formulario">
         <input type="text" placeholder="Nombre de la tarea" value={datos.nombre} onChange={(e)=> setDato('nombre', e.target.value)}/>
         <select name="Prioridad" id="select" onChange={(e)=> setDato('prioridad', e.target.value)} value={datos.prioridad}>
+            <option value='' disabled selected>Prioridad</option>
             <option value='alta'>Alta</option>
             <option value='media'>Media</option>
              <option value='baja'>Baja</option>
         </select>
         <select name="Categoria" id="select" onChange={(e)=> setDato('categoria', e.target.value)} value={datos.categoria}>
+            <option value='' disabled selected>Categoria</option>
             <option value='colegio'>Colegio</option>
             <option value='instituto'>Instituto</option>
             <option value='hogar'>Hogar</option>
