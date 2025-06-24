@@ -1,26 +1,51 @@
-/* --- Base Layout --- */
+*{
+    margin: 0;
+    padding: 0;
+}
 #root {
     display: flex;
     flex: 1;
     min-height: 100vh;
     background-color: #eef2f6;
+    font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
 }
 
 .App {
     display: flex;
     flex-direction: column;
     flex: 1;
-    justify-content: center;
-
+    align-items: center;
     padding: 40px 20px;
-    gap: 40px;
+    gap: 20px;
     flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
 }
-.abajo{
-  display: flex;
-  
+
+.app-title {
+    color: #2c3e50;
+    font-size: 40px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
 }
-/* --- Panel Shared Styles --- */
+
+/* Nuevo contenedor para los paneles, para que estén lado a lado */
+.contenedor {
+    display: flex;
+    gap: 360px;
+    padding: 20px;
+}
+h2{
+    margin-bottom: 50px;
+}
+.Panel-form p {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
 .Panel {
     background-color: #ffffff;
     padding: 30px;
@@ -28,18 +53,40 @@
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
     max-width: 450px;
     width: 100%;
-    font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
     color: #334e68;
     display: flex;
     flex-direction: column;
+    box-sizing: border-box;
+    flex-grow: 1; /* Permitir que los paneles crezcan para llenar el espacio */
 }
 
-/* --- Form Specific Panel Styles --- */
+.panel-heading {
+    color: #2c3e50;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
 .Panel-form {
     align-items: center;
+    margin-top: 62px;
 }
-
-/* --- Form Elements --- */
+.Panel-listado{
+   display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    height: 450px;
+    width: 800px;
+    overflow: auto;
+}
+.Panel-filtro{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
 .formulario {
     display: flex;
     flex-direction: column;
@@ -47,21 +94,8 @@
     width: 100%;
 }
 
-.formulario h2 {
-    color: #2c3e50;
-    margin-bottom: 15px;
-    text-align: center;
-}
-
-.formulario label {
-    font-weight: 500;
-    margin-bottom: 5px;
-    color: #4a6582;
-    display: block;
-}
-
 input[type="text"],
-.formulario select {
+select {
     padding: 14px 16px;
     border: 1px solid #d9e2ec;
     border-radius: 8px;
@@ -78,13 +112,13 @@ input[type="text"]::placeholder {
 }
 
 input[type="text"]:focus,
-.formulario select:focus {
+select:focus {
     border-color: #5d8fff;
     outline: none;
     box-shadow: 0 0 0 3px rgba(93, 143, 255, 0.2);
 }
 
-.formulario select {
+select {
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
@@ -95,7 +129,7 @@ input[type="text"]:focus,
 }
 
 .formulario button {
-    background-color: #5d8fff;
+    background-color: #5a7997;
     color: white;
     padding: 16px 30px;
     border: none;
@@ -109,7 +143,7 @@ input[type="text"]:focus,
 }
 
 .formulario button:hover {
-    background-color: #4b7dd1;
+    background-color: #3c5b7a;
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
@@ -120,7 +154,6 @@ input[type="text"]:focus,
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-/* --- Tarjeta (Card) Styles --- */
 .Tarjeta {
     background-color: #fcfcfc;
     padding: 20px 25px;
@@ -132,6 +165,8 @@ input[type="text"]:focus,
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
     border-left: 6px solid transparent;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+    width: 280px;
 }
 
 .Tarjeta:hover {
@@ -140,7 +175,7 @@ input[type="text"]:focus,
 }
 
 .Tarjeta h2 {
-    margin-top: 0;
+    margin-top: 25px;
     margin-bottom: 10px;
     color: #2c3e50;
     font-size: 20px;
@@ -149,7 +184,7 @@ input[type="text"]:focus,
 .Tarjeta span {
     font-size: 15px;
     color: #555;
-    margin-bottom: 5px;
+    margin: 5px;
     display: block;
 }
 
@@ -165,27 +200,27 @@ input[type="text"]:focus,
     border-left-color: #66cc66;
 }
 
-.Eliminar {
+.eliminarTarjeta {
     position: absolute;
     top: 10px;
     right: 10px;
-    background: none;
+    background: rgb(253, 40, 40);
     border: none;
     font-size: 20px;
     font-weight: bold;
-    color: #888;
+    color: #e6e6e6;
     cursor: pointer;
     padding: 5px;
     line-height: 1;
     transition: color 0.2s ease;
+    border-radius: 5px;
 }
 
-.Eliminar:hover {
-    color: #000;
+.eliminarTarjeta:hover {
+    background: rgb(233, 24, 24);
 }
 
-/* --- Tarjeta Status Radio Buttons --- */
-.Tarjeta p {
+.Tarjeta p.status-label {
     margin-top: 15px;
     margin-bottom: 10px;
     font-weight: 500;
@@ -205,27 +240,16 @@ input[type="text"]:focus,
     margin-right: 5px;
 }
 
-/* --- Global Utilities --- */
-.eliminarTarjeta {
-    align-self: flex-end;
-    background-color: #ff4d4d;
-    border: none;
-    color: white;
-    padding: 8px 15px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 14px;
-    margin-top: 15px;
-    transition: background-color 0.2s ease;
+.arriba {
+    margin-bottom: 20px;
 }
 
-.eliminarTarjeta:hover {
-    background-color: #ff1a1a;
+.abajo {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
-
-/* --- Responsive Adjustments --- */
 @media (max-width: 900px) {
     .App {
         flex-direction: column;
@@ -235,6 +259,10 @@ input[type="text"]:focus,
     }
     .Panel {
         max-width: 90%;
+    }
+    .contenedor {
+        flex-direction: column; /* Apilar los paneles en pantallas más pequeñas */
+        align-items: center; /* Centrar los paneles cuando están apilados */
     }
 }
 
@@ -250,7 +278,7 @@ input[type="text"]:focus,
         gap: 15px;
     }
     input[type="text"],
-    .formulario select,
+    select,
     .formulario button {
         font-size: 15px;
         padding: 12px 14px;

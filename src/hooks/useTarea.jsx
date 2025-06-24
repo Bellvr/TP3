@@ -2,7 +2,7 @@ import { useState } from "react";
 
 export default function useTarea(){
 
-     const [nombre, setNombre]=useState("");
+    const [nombre, setNombre]=useState("");
     const [prioridad, setPrioridad]=useState("");
     const [categoria, setCategoria]=useState("");
 
