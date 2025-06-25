@@ -13,7 +13,7 @@ export default function Formulario({guardarTarea}){
         console.log(datos);
         //envia a app la persona
         guardarTarea(datos);
-       // setDato("documento", "");
+    
        limpiar(); //limpia los inputs al hacer click
         }else{
             alert("ingrese datos en los inputs vacios")

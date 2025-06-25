@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'; // Importar useEffect
+import { useState, useEffect } from 'react'; 
 import './App.css';
 
 import Formulario from './componentes/Formulario';
@@ -18,7 +18,7 @@ function App() {
     baja: 3,
   };
 
-  // Este efecto se ejecutará cada vez que 'tareas' o 'categoriaSeleccionada' cambien.
+  //se ejecutará cada vez que 'tareas' o 'categoriaSeleccionada' cambien.
   useEffect(() => {
   console.log('Filtrando tareas...');
   const tareasFiltrada = tareas
@@ -28,13 +28,13 @@ function App() {
   setTareasFiltradas(tareasFiltrada);
 }, [tareas, categoriaSeleccionada]);
 
-
   const guardarTarea = (tarea) => {
     const tareaNueva = [...tareas];
     tareaNueva.push({ ...tarea, id, estado: "pendiente" });
     console.log("Tarea nueva:", tareaNueva);
     setTareas(tareaNueva); // Esto activará el useEffect
     setId(id + 1);
+    
    
   };
  
@@ -66,8 +66,6 @@ function App() {
         <div className='contenedor'>
           <div className='panel'>
             <Formulario
-              // **Mejora:** Pasar la función directamente si la firma coincide.
-              // Es equivalente a {(tarea) => guardarTarea(tarea)} pero más conciso.
              guardarTarea = {(tarea) => guardarTarea(tarea)}
             />
           </div>
@@ -80,7 +78,7 @@ function App() {
             </div>
             <div className="abajo">
               <Listado
-                tareas={tareasFiltradas} // Sigue usando las tareas ya filtradas
+                tareas={tareasFiltradas} 
                 eliminarTarjeta={eliminarTarjeta}
                 cambiarEstado={cambiarEstado}
               />
