@@ -34,6 +34,7 @@ function App() {
     console.log("Tarea nueva:", tareaNueva);
     setTareas(tareaNueva); // Esto activará el useEffect
     setId(id + 1);
+    setCategoriaSeleccionada("todo");
     
    
   };
