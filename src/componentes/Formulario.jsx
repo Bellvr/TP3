@@ -1,10 +1,12 @@
 import { useState } from "react";
 import useTarea from '../hooks/useTarea'
+import { useLocation } from "wouter";
 
 
 export default function Formulario({guardarTarea}){
     //si agrego un elemento html, tengo que crear una variable mas para guardar el valor.
    const [datos, setDato, limpiar] = useTarea();
+   const [location, setLocation] = useLocation();
 
     const mostrarValores = (e) => {
          e.preventDefault();    
@@ -13,7 +15,7 @@ export default function Formulario({guardarTarea}){
         console.log(datos);
         //envia a app la persona
         guardarTarea(datos);
-    
+        setLocation("/listado");
        limpiar(); //limpia los inputs al hacer click
         }else{
             alert("ingrese datos en los inputs vacios")

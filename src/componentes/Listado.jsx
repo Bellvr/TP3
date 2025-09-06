@@ -4,7 +4,7 @@ function Tarjeta({ id,nombre, prioridad, categoria, estado, cambiarEstado, elimi
 
     return(
         <div className={`Tarjeta ${prioridad}`}>
-            <button className="eliminarTarjeta" onClick={() => eliminar()}>x</button>
+            <button className="eliminarTarjeta" onClick={()=>eliminar()}>x</button>
             <h2>{nombre}</h2>
             <span>prioridad: {prioridad}</span>
             <span>categoria: {categoria}</span>
@@ -21,15 +21,17 @@ function Tarjeta({ id,nombre, prioridad, categoria, estado, cambiarEstado, elimi
     )
 }
 export default function Listado({tareas, eliminarTarjeta, cambiarEstado}){
+    //funcion q agregue a la tarea el nuevo estado
     return(
-    <div className='Panel Panel-listado' style={{backgroundColor:"#cdd7e1"}}>
+       //agregar un fragment para mostrar filtrado por separado 
+    <div className=' Panel-listado' style={{backgroundColor:"#cdd7e1"}}>
     
     <div className="Listado"> 
         {tareas.map((tarea, index)=>
             <Tarjeta
-            id={tarea.id}
-            key={tarea.id}
-            eliminar={()=> eliminarTarjeta(tarea.id)}
+            key={tarea._id}
+            id={tarea._id}
+            eliminar={()=>eliminarTarjeta(tarea._id)}
             nombre={tarea.nombre}
             prioridad={tarea.prioridad}
             categoria={tarea.categoria}

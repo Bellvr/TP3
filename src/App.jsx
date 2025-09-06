@@ -1,12 +1,16 @@
 import { useState, useEffect } from 'react'; 
 import './App.css';
+import axios from 'axios';
 
 import Formulario from './componentes/Formulario';
 import Listado from './componentes/Listado';
 import Filtrado from './componentes/Filtrado';
 
+import {Router, Switch, Route, Redirect} from 'wouter'; 
+import Header from './componentes/comun/Header';
+
 function App() {
-  const [id, setId] = useState(0);
+ 
   const [tareas, setTareas] = useState([]);
   const [categoriaSeleccionada, setCategoriaSeleccionada] = useState("todo");
   const [tareasFiltradas, setTareasFiltradas] = useState([]);
@@ -18,6 +22,25 @@ function App() {
     baja: 3,
   };
 
+   const obtenerTareas = ()=>{
+        const url = "https://api-tareas.ctpoba.edu.ar/v1/tareas/";
+        const config = {
+         headers:{authorization:"94770994"}
+    }
+        axios.get(url, config)
+        .then((resp)=>{
+            setTareas(resp.data.tareas);
+            console.log(resp.data.tareas)
+        })
+        .catch((error)=>{
+            console.error(error);
+        })
+    }
+    useEffect(()=>{
+        obtenerTareas();
+    },[])
+
+  //esto iria en listado
   //se ejecutará cada vez que 'tareas' o 'categoriaSeleccionada' cambien.
   useEffect(() => {
   console.log('Filtrando tareas...');
@@ -28,32 +51,69 @@ function App() {
   setTareasFiltradas(tareasFiltrada);
 }, [tareas, categoriaSeleccionada]);
 
-  const guardarTarea = (tarea) => {
-    const tareaNueva = [...tareas];
-    tareaNueva.push({ ...tarea, id, estado: "pendiente" });
-    console.log("Tarea nueva:", tareaNueva);
-    setTareas(tareaNueva); // Esto activará el useEffect
-    setId(id + 1);
-    setCategoriaSeleccionada("todo");
-    
-   
-  };
- 
-  const eliminarTarjeta = (tareaId) => {
-    const tareaNueva = [...tareas]; //se hace una copia del array sin vincularlos
-    const posicion = tareaNueva.findIndex((tarea)=> tarea.id === tareaId); //buscamos la posicion con el id
-    tareaNueva.splice(posicion, 1); //se elimina
-    setTareas(tareaNueva);//actualiza el array 
-  }
 
-  const cambiarEstado = (idTarea, nuevoEstado) => {
-    console.log("Cambio estado:", idTarea, nuevoEstado);
-    //cuando se ejecute el onchange, se le modificara el estado y luego actualizara el array tareas
-    const tareasActualizadas = tareas.map((tarea) =>
-      tarea.id === idTarea ? { ...tarea, estado: nuevoEstado } : tarea 
-    );
-    setTareas(tareasActualizadas); // Esto activará el useEffect
-  };
+
+   const guardarTarea = (datos)=>{
+        const url = "https://api-tareas.ctpoba.edu.ar/v1/tareas/";
+        const config ={
+            headers:{authorization:"94770994"}
+        }
+        axios.post(url, datos, config)
+         .then((resp)=>{
+            console.log(resp.data)
+            obtenerTareas()
+            setCategoriaSeleccionada("todo");
+        })
+        .catch((error)=>{
+            console.error(error);
+        })
+    }
+  
+const eliminarTarjeta = (tareaId)=>{
+    const url = `https://api-tareas.ctpoba.edu.ar/v1/tareas/${tareaId}`;
+    const config = {
+         headers:{authorization:"94770994"}
+    }
+        axios.delete(url, config)
+        .then((resp)=>{
+            console.log(resp.data);
+            console.log('se elimino, creo')
+            obtenerTareas();
+        })
+        .catch((error)=>{
+            console.error(error);
+        })
+    }
+    
+     const cambiarEstado = (tareaId, nuevoEstado)=>{
+      console.log("Cambio estado:", tareaId, nuevoEstado);
+      const tareaAActualizar = tareas.find(t => t._id === tareaId);
+    if (!tareaAActualizar) {
+      console.error("Tarea no encontrada para actualizar.");
+      return;
+    }
+        const tareaUpdate = {
+      ...tareaAActualizar,
+      estado: nuevoEstado,
+    };
+    
+
+        const url = `https://api-tareas.ctpoba.edu.ar/v1/tareas/${tareaId}`;
+        const config ={
+            headers:{authorization:"94770994"}
+        }
+        console.log(tareaUpdate)
+        axios.put(url, tareaUpdate, config)
+         .then((resp)=>{
+            console.log(resp.data)
+            obtenerTareas()
+        })
+        .catch((error)=>{
+            console.error(error);
+        })
+    }
+
+    
 
   const CategoriaChange = (categoria) => {
     console.log('Cambiando categoría seleccionada a:', categoria);
@@ -63,29 +123,32 @@ function App() {
   return (
     <>
       <div className='App'>
-        <h1>Task-List</h1>
-        <div className='contenedor'>
-          <div className='panel'>
-            <Formulario
-             guardarTarea = {(tarea) => guardarTarea(tarea)}
+        
+      <Router>
+        <Header/>
+        <Switch>
+          <Route path="/formulario">
+           <Formulario
+             guardarTarea = {(datos) => guardarTarea(datos)}
             />
-          </div>
-          <div className='panel'>
-            <div className="arriba">
-              <Filtrado  
+          </Route>
+          <Route path='/listado'>
+         <Filtrado  
                 CategoriaChange = {(categoria) => CategoriaChange(categoria)}
                 categoriaSeleccionada={categoriaSeleccionada}
               />
-            </div>
-            <div className="abajo">
-              <Listado
+          <Listado
                 tareas={tareasFiltradas} 
                 eliminarTarjeta={eliminarTarjeta}
                 cambiarEstado={cambiarEstado}
               />
-            </div>
-          </div>
-        </div>
+          </Route>
+          <Route>
+            <Redirect to='/listado'/>
+          </Route>
+        </Switch>
+      </Router>
+     
       </div>
     </>
   );
